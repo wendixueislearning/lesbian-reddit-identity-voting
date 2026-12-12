@@ -31,15 +31,6 @@ python scripts/07_topic_comparison.py
 
 Set `COMMON_SAMPLE = True` at the top of `06_fit_regressions.py` to require both topic labels. Change `OUTPUT` in that script to save the common-sample run separately.
 
-### What the available data reproduce
-
-| Check | Original output | Rerun with complete 2020+ inputs |
-|---|---:|---:|
-| LDA regression posts, each specification | 45,537 | 45,537 |
-| BERTopic regression posts, each specification | 44,276 | 44,276 |
-| Posts with flair and both topic labels | 43,864 | 43,864 |
-
-The LDA and BERTopic reruns reproduce the published sample sizes and rounded fit statistics. The complete 10 × 11 cross-tab for posts with flair matches cell for cell. The included text archive contains all 401,977 posts in the study period. See [data provenance](data/README.md) for the original inputs.
 
 ## Scripts and outputs
 
