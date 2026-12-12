@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+outputs/
+data/raw/
+data/cache/
+data/private/posts_2020_clean_available.parquet

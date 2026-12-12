@@ -1,0 +1,15 @@
+{
+  "start_year": 2020,
+  "seed": 42,
+  "topics": 15,
+  "min_df": 20,
+  "max_df": 0.8,
+  "max_vocab": 30000,
+  "iterations": 100,
+  "workers": 4,
+  "alpha": 3.3333333333333335,
+  "eta": 0.1,
+  "tomotopy_version": "0.14.0",
+  "modeled_posts": 379597,
+  "source": "/content/drive/MyDrive/lesdata/flair\u5206\u67901128/posts_flair_classified_1128.parquet"
+}

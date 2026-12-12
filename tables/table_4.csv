@@ -1,0 +1,36 @@
+Predictor,Model 1 · LDA,Model 2 · BERTopic,Model 3 · LDA,Model 4 · BERTopic
+Predictor,Individual markers,Individual markers,Flair combinations,Flair combinations
+Individual flair markers,Individual flair markers,,,
+Trans/NB,−0.501***,−0.505***,—,—
+Lesbian culture,0.009,0.020,—,—
+Bi/Pan/Ace,0.051,0.044,—,—
+Gay/Queer,0.175**,0.184**,—,—
+Questioning,−0.121,−0.135,—,—
+Allyship,−0.085,−0.132,—,—
+Flair combinations,,,,
+Lesbian culture only,—,—,0.100*,0.113**
+Trans/NB + Lesbian culture,—,—,−0.488***,−0.478***
+Bi/Pan/Ace only,—,—,0.068,0.064
+Trans/NB + Bi/Pan/Ace,—,—,−0.295***,−0.306***
+Trans/NB only,—,—,−0.342***,−0.346***
+Gay/Queer only,—,—,0.188**,0.203**
+Other,—,—,−0.051,−0.042
+Corresponding post topics,Corresponding post topics,,,
+Community life,0.182***,−0.184**,0.183***,−0.183**
+Family experiences,−0.019,−0.381***,−0.018,−0.380***
+Lesbian identity and belonging,−0.670***,−1.203***,−0.672***,−1.206***
+Dating and relationships,−0.141***,−0.463***,−0.141***,−0.463***
+Media and culture,0.039,−0.293***,0.039,−0.293***
+Seeking friends and dates,−0.202***,−0.635***,−0.201***,−0.632***
+Sex and intimacy,−0.183***,−0.551***,−0.186***,−0.552***
+Sexual attraction and identity exploration,−0.609***,−0.780***,−0.608***,−0.777***
+"Appearance, style, and expression",−0.158***,−0.458***,−0.155***,−0.457***
+BERTopic-only category,BERTopic-only category,,,
+Unclear Topic,—,0.137*,—,0.134*
+Other model terms,,,,
+Marked NSFW (18+),−0.088*,−0.084*,−0.090*,−0.086*
+Number of comments,0.012***,0.012***,0.012***,0.012***
+Intercept,2.408***,2.690***,2.357***,2.639***
+Posts,"45,537","44,276","45,537","44,276"
+Author clusters,"12,748","12,579","12,748","12,579"
+Pseudo-R²,0.02802,0.03153,0.02815,0.03163

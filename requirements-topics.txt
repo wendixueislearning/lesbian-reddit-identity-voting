@@ -1,0 +1,3 @@
+-r requirements.txt
+tomotopy==0.14.0
+bertopic>=0.16,<0.18

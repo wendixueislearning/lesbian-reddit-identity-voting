@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Fractional Logit Regression of Upvote Ratio by Flair Combination</title>
+<style>
+.regression-report { font: 16px/1.4 'Times New Roman', serif; color: #111; max-width: 860px; }
+table.regression-table { border-collapse: collapse; border-top: 2px solid; border-bottom: 2px solid; width: 100%; }
+table.regression-table thead { border-bottom: 1px solid; }
+table.regression-table th, table.regression-table td { background: transparent; border: 0; padding: 4px 10px; text-align: right; }
+table.regression-table th:first-child, table.regression-table td:first-child { text-align: left; }
+</style>
+<div class="regression-report">
+<p><strong>Fractional Logit Regression of Upvote Ratio by Flair Combination</strong></p>
+<table class="dataframe regression-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Term</th>
+      <th>Coefficient</th>
+      <th>SE</th>
+      <th>95% CI</th>
+      <th>p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Intercept</td>
+      <td>2.639</td>
+      <td>0.085</td>
+      <td>[2.473, 2.805]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Flair group: Lesbian culture only</td>
+      <td>0.113</td>
+      <td>0.039</td>
+      <td>[0.036, 0.191]</td>
+      <td>0.004</td>
+    </tr>
+    <tr>
+      <td>Flair group: Trans/NB + Lesbian culture</td>
+      <td>-0.478</td>
+      <td>0.044</td>
+      <td>[-0.564, -0.393]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Flair group: Bi/Pan/Ace only</td>
+      <td>0.064</td>
+      <td>0.049</td>
+      <td>[-0.033, 0.161]</td>
+      <td>0.197</td>
+    </tr>
+    <tr>
+      <td>Flair group: Trans/NB + Bi/Pan/Ace</td>
+      <td>-0.306</td>
+      <td>0.062</td>
+      <td>[-0.428, -0.184]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Flair group: Trans/NB only</td>
+      <td>-0.346</td>
+      <td>0.058</td>
+      <td>[-0.460, -0.232]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Flair group: Gay/Queer only</td>
+      <td>0.203</td>
+      <td>0.068</td>
+      <td>[0.070, 0.337]</td>
+      <td>0.003</td>
+    </tr>
+    <tr>
+      <td>Flair group: Other</td>
+      <td>-0.042</td>
+      <td>0.070</td>
+      <td>[-0.180, 0.096]</td>
+      <td>0.552</td>
+    </tr>
+    <tr>
+      <td>Year: 2021</td>
+      <td>-0.526</td>
+      <td>0.046</td>
+      <td>[-0.617, -0.435]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Year: 2022</td>
+      <td>-0.601</td>
+      <td>0.050</td>
+      <td>[-0.698, -0.503]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Year: 2023</td>
+      <td>-0.396</td>
+      <td>0.053</td>
+      <td>[-0.500, -0.293]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Year: 2024</td>
+      <td>-0.796</td>
+      <td>0.048</td>
+      <td>[-0.890, -0.702]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Year: 2025</td>
+      <td>-1.001</td>
+      <td>0.055</td>
+      <td>[-1.109, -0.893]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>Subreddit: actuallesbians</td>
+      <td>0.416</td>
+      <td>0.050</td>
+      <td>[0.317, 0.514]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Appearance, Style &amp; Self-Presentation</td>
+      <td>-0.457</td>
+      <td>0.055</td>
+      <td>[-0.566, -0.349]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Coming Out &amp; Family Life</td>
+      <td>-0.380</td>
+      <td>0.067</td>
+      <td>[-0.511, -0.248]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Community Life &amp; Visibility</td>
+      <td>-0.183</td>
+      <td>0.062</td>
+      <td>[-0.305, -0.061]</td>
+      <td>0.003</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Dating &amp; Relationships</td>
+      <td>-0.463</td>
+      <td>0.050</td>
+      <td>[-0.561, -0.365]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Lesbian Identity &amp; Belonging</td>
+      <td>-1.206</td>
+      <td>0.057</td>
+      <td>[-1.318, -1.095]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Media, Arts &amp; Popular Culture</td>
+      <td>-0.293</td>
+      <td>0.052</td>
+      <td>[-0.394, -0.191]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Seeking Friends &amp; Dates</td>
+      <td>-0.632</td>
+      <td>0.054</td>
+      <td>[-0.739, -0.525]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Sex &amp; Physical Intimacy</td>
+      <td>-0.552</td>
+      <td>0.057</td>
+      <td>[-0.665, -0.440]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Sexual Attraction &amp; Identity Exploration</td>
+      <td>-0.777</td>
+      <td>0.054</td>
+      <td>[-0.883, -0.671]</td>
+      <td>&lt;0.001</td>
+    </tr>
+    <tr>
+      <td>BERT topic: Unclear Topic</td>
+      <td>0.134</td>
+      <td>0.057</td>
+      <td>[0.022, 0.245]</td>
+      <td>0.019</td>
+    </tr>
+    <tr>
+      <td>Marked NSFW (18+)</td>
+      <td>-0.086</td>
+      <td>0.036</td>
+      <td>[-0.157, -0.016]</td>
+      <td>0.017</td>
+    </tr>
+    <tr>
+      <td>Number of comments</td>
+      <td>0.012</td>
+      <td>0.000</td>
+      <td>[0.011, 0.013]</td>
+      <td>&lt;0.001</td>
+    </tr>
+  </tbody>
+</table>
+<p><em>Note.</em> N = 44,276 posts from
+12,579 author clusters.
+The sample includes posts with user flair from 2020 onward.
+Coefficients are on the logit scale. Standard errors and 95% confidence intervals
+are clustered by author. Flair groups are defined by exact combinations of the four markers shown in the figure.
+The flair reference group is Flair present, no category matched. Other pools the remaining exact combinations.
+The reference category for BERT topic is Everyday Experiences & Emotional Sharing.
+Year and subreddit coefficients are relative to their omitted reference categories.</p>
+</div>
+</html>

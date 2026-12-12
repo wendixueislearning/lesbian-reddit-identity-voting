@@ -19,7 +19,7 @@ The figures and tables above come from the final manuscript or saved analysis ou
 
 ## Reproduce from saved labels
 
-Use Python 3.11 or 3.12. The separate private data archive is required for these commands. Extract it into the repository root so that its files are under `data/private/`.
+Use Python 3.11 or 3.12. The analysis inputs are included under `data/private/`.
 
 ```bash
 python -m venv .venv
@@ -56,13 +56,14 @@ The complete 10 × 11 cross-tab for posts with flair matched cell for cell. The 
 
 Run `python scripts/SCRIPT.py --help` for paths and options. For training or c-TF-IDF descriptions, install `requirements-topics.txt`. Use the saved labels for the manuscript results. Newly trained model IDs require manual alignment and labeling before reuse of the archived broad-topic mapping.
 
-For an analytical rebuild with the included private inputs:
+For an analytical rebuild with the included private inputs, first restore the split text archive:
 
 ```bash
+python scripts/restore_post_archive.py
 python scripts/01_clean_posts.py data/private/posts_2020_clean_available.parquet outputs/prepared_posts.parquet
 python scripts/02_classify_flair.py outputs/prepared_posts.parquet outputs/classified_posts.parquet
 python scripts/05_build_analysis_data.py outputs/classified_posts.parquet outputs/analysis_posts.parquet
 python scripts/08_flair_figures.py outputs/classified_posts.parquet
 ```
 
-The paper’s two workflow diagrams are included as original PNGs. The data archive contains Reddit text, IDs, and author information. It is intended for the private project repository. Git LFS tracking is configured for the Parquet files.
+The paper’s two workflow diagrams are included as original PNGs. The data archive contains Reddit text, IDs, and author information. It is intended for the private project repository. The cleaned text Parquet is stored in seven parts. The restoration script checks its SHA-256 before writing it.
