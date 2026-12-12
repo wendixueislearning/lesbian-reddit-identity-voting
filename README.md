@@ -33,13 +33,13 @@ Add `--common-sample` to the regression command to require both topic labels. Us
 
 ### What the available data reproduce
 
-| Check | Original output | Included archive rerun |
+| Check | Original output | Rerun with complete 2020+ inputs |
 |---|---:|---:|
 | LDA regression posts, each specification | 45,537 | 45,537 |
-| BERTopic regression posts, each specification | 44,276 | 44,272 |
+| BERTopic regression posts, each specification | 44,276 | 44,276 |
 | Posts with flair and both topic labels | 43,864 | 43,864 |
 
-The complete 10 × 11 cross-tab for posts with flair matched cell for cell. The rerun LDA models reproduce the published sample sizes and rounded fit statistics. The included 2020+ text archive has 388,235 rows. It is an archived subset, so its coverage totals and some BERTopic estimates differ slightly from the full run. See [data provenance](data/README.md) for the exact Drive inputs.
+The LDA and BERTopic reruns reproduce the published sample sizes and rounded fit statistics. The complete 10 × 11 cross-tab for posts with flair matches cell for cell. The included text archive contains all 401,977 posts in the study period. See [data provenance](data/README.md) for the original inputs.
 
 ## Scripts and outputs
 
@@ -60,10 +60,10 @@ For an analytical rebuild with the included private inputs, first restore the sp
 
 ```bash
 python scripts/restore_post_archive.py
-python scripts/01_clean_posts.py data/private/posts_2020_clean_available.parquet outputs/prepared_posts.parquet
+python scripts/01_clean_posts.py data/private/posts_2020_clean.parquet outputs/prepared_posts.parquet
 python scripts/02_classify_flair.py outputs/prepared_posts.parquet outputs/classified_posts.parquet
 python scripts/05_build_analysis_data.py outputs/classified_posts.parquet outputs/analysis_posts.parquet
 python scripts/08_flair_figures.py outputs/classified_posts.parquet
 ```
 
-The paper’s two workflow diagrams are included as original PNGs. The data archive contains Reddit text, IDs, and author information. It is intended for the private project repository. The cleaned text Parquet is stored in seven parts. The restoration script checks its SHA-256 before writing it.
+The paper’s two workflow diagrams are included as original PNGs. The data archive contains Reddit text, IDs, and author information. It is intended for the private project repository. The cleaned text Parquet is stored in thirteen parts. The restoration script checks its SHA-256 before writing it.

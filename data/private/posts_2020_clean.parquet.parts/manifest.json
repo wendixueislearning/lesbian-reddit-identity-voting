@@ -1,0 +1,20 @@
+{
+  "output": "posts_2020_clean.parquet",
+  "parts": [
+    "part-01",
+    "part-02",
+    "part-03",
+    "part-04",
+    "part-05",
+    "part-06",
+    "part-07",
+    "part-08",
+    "part-09",
+    "part-10",
+    "part-11",
+    "part-12",
+    "part-13"
+  ],
+  "size": 144446359,
+  "sha256": "01244ccbaf9156fcfa9c313f8551d00149ad0ab0e549f18eb471924fe2d44da3"
+}

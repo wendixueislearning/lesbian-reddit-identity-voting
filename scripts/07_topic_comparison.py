@@ -64,7 +64,7 @@ def heatmap(row_pct, n, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=PRIVATE / "analysis_posts_2020_available.parquet")
+    parser.add_argument("--data", type=Path, default=PRIVATE / "analysis_posts_2020.parquet")
     parser.add_argument("--output", type=Path, default=Path("outputs/topics"))
     args = parser.parse_args()
     posts = pd.read_parquet(args.data, columns=["year", "flair_clean", "lda_topic", "bertopic_topic"])

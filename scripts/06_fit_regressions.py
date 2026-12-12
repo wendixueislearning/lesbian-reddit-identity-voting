@@ -51,7 +51,7 @@ def fit(data, method, common_sample=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=PRIVATE / "analysis_posts_2020_available.parquet")
+    parser.add_argument("--data", type=Path, default=PRIVATE / "analysis_posts_2020.parquet")
     parser.add_argument("--output", type=Path, default=Path("outputs/regression"))
     parser.add_argument("--common-sample", action="store_true")
     args = parser.parse_args()

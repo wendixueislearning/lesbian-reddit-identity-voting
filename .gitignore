@@ -5,4 +5,4 @@ __pycache__/
 outputs/
 data/raw/
 data/cache/
-data/private/posts_2020_clean_available.parquet
+data/private/posts_2020_clean.parquet

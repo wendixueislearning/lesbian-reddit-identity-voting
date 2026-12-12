@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 root = Path(__file__).resolve().parents[1] / "data" / "private"
-parts = root / "posts_2020_clean_available.parquet.parts"
+parts = root / "posts_2020_clean.parquet.parts"
 manifest = json.loads((parts / "manifest.json").read_text())
 output = root / manifest["output"]
 if output.exists():
