@@ -13,6 +13,8 @@
 
 A missing topic denotes a post without a matching assignment. **Unclear Topic** is a reviewed BERTopic category. It remains distinct from a failed join.
 
+The analysis input was also rebuilt directly from the original final flair export, `post_with_diverse_flair_1204.parquet` (596,601 source posts). After filtering to the study period and joining the saved topic labels, all columns and row values matched the 401,977-row analysis file in this repository.
+
 ## Full analysis sources in Google Drive
 
 - [INST425 project notebook folder](https://drive.google.com/drive/folders/1nJe_aqpMRhag9LHw1Y_wSqjAWvE2mjcV)
