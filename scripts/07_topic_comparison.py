@@ -1,16 +1,14 @@
 """Reproduce the LDA–BERTopic cross-tab and aligned heatmap."""
-import argparse
-from pathlib import Path
-
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
-from common import PRIVATE, topic_map
+from common import PRIVATE, ROOT, topic_map
 
 LDA = topic_map("lda")
-BERT = topic_map("bertopic")
+INPUT = PRIVATE / "analysis_posts_2020.parquet"
+OUTPUT = ROOT / "outputs/topics"
 PAIRS = [
     (LDA[6], "Everyday Experiences & Emotional Sharing", "Everyday experiences"),
     (LDA[1], "Dating & Relationships", "Dating & relationships"),
@@ -62,26 +60,18 @@ def heatmap(row_pct, n, path):
     plt.close(fig)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=PRIVATE / "analysis_posts_2020.parquet")
-    parser.add_argument("--output", type=Path, default=Path("outputs/topics"))
-    args = parser.parse_args()
-    posts = pd.read_parquet(args.data, columns=["year", "flair_clean", "lda_topic", "bertopic_topic"])
-    posts = posts.loc[posts["year"].ge(2020)]
-    args.output.mkdir(parents=True, exist_ok=True)
-    summary = {}
-    with pd.ExcelWriter(args.output / "topic_comparison.xlsx", engine="openpyxl") as writer:
-        for label, sample in [("All", posts), ("Flair", posts.loc[posts["flair_clean"].fillna("").ne("")])]:
-            stats, counts, row_pct, col_pct = tables(sample)
-            summary[label] = stats
-            for name, frame in [("counts", counts), ("row pct", row_pct.round(2)), ("col pct", col_pct.round(2))]:
-                frame.to_excel(writer, sheet_name=f"{label} {name}")
-            if label == "Flair" and stats["both"]:
-                heatmap(row_pct, stats["both"], args.output / "topic_agreement_flair.png")
-        pd.DataFrame(summary).T.to_excel(writer, sheet_name="Coverage")
-    print(pd.DataFrame(summary).T.to_string())
-
-
-if __name__ == "__main__":
-    main()
+# Make one cross-tab for all posts and one for posts with flair.
+posts = pd.read_parquet(INPUT, columns=["year", "flair_clean", "lda_topic", "bertopic_topic"])
+posts = posts.loc[posts["year"].ge(2020)]
+OUTPUT.mkdir(parents=True, exist_ok=True)
+summary = {}
+with pd.ExcelWriter(OUTPUT / "topic_comparison.xlsx", engine="openpyxl") as writer:
+    for label, sample in [("All", posts), ("Flair", posts.loc[posts["flair_clean"].fillna("").ne("")])]:
+        stats, counts, row_pct, col_pct = tables(sample)
+        summary[label] = stats
+        for name, frame in [("counts", counts), ("row pct", row_pct.round(2)), ("col pct", col_pct.round(2))]:
+            frame.to_excel(writer, sheet_name=f"{label} {name}")
+        if label == "Flair" and stats["both"]:
+            heatmap(row_pct, stats["both"], OUTPUT / "topic_agreement_flair.png")
+    pd.DataFrame(summary).T.to_excel(writer, sheet_name="Coverage")
+print(pd.DataFrame(summary).T.to_string())

@@ -1,52 +1,45 @@
-"""Apply the verified text checks and modeling-text cleanup."""
-import argparse
-import html
-import re
-from pathlib import Path
+"""Prepare post text for topic modeling."""
+from common import PRIVATE, ROOT
 
 import pandas as pd
 
-from common import post_ids, save_parquet
+INPUT = PRIVATE / "posts_2020_clean.parquet"
+OUTPUT = ROOT / "outputs/prepared_posts.parquet"
 
-DELETION_MARKERS = {"[deleted by user]", "[deleted]", "[removed]"}
+# 为 LDA 清理链接、HTML 实体和格式残留，保留原始 full_text
+import re
+import html
 
+def clean_lda_text(text):
+    text = html.unescape(str(text))
 
-def clean_model_text(value):
-    value = html.unescape(value)
-    value = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", value)
-    value = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", value)
-    value = re.sub(r"(?:https?://|www\.)\S+|</?[A-Za-z][^>]*>", " ", value)
-    value = re.sub(r"\[(?:deleted by user|deleted|removed)\]", " ", value, flags=re.I)
-    return re.sub(r"\s+", " ", value.replace("\u200b", " ").replace("\ufeff", " ")).strip()
+    # 删除 Markdown 图片，普通链接保留可见文字
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
 
+    # 删除裸露链接和 HTML 标签
+    text = re.sub(r"(?:https?://|www\.)\S+", " ", text)
+    text = re.sub(r"</?[A-Za-z][^>]*>", " ", text)
 
-def prepare(posts):
-    if "full_text" not in posts:
-        title = posts["title"].astype("string").fillna("").str.strip()
-        body = posts["selftext"].astype("string").fillna("").str.strip()
-        posts["full_text"] = (title + " " + body).str.strip()
-    posts["id"] = post_ids(posts["id"])
-    if posts["id"].isna().any() or not posts["id"].is_unique:
-        raise ValueError("Input must have one nonmissing ID per post.")
-    full_text = posts["full_text"].astype("string").fillna("").str.strip()
-    text_check = full_text.str.casefold()
-    posts["has_text"] = (text_check.ne("") & ~text_check.isin(DELETION_MARKERS)).astype("boolean")
-    if "is_automoderator" not in posts:
-        posts["is_automoderator"] = posts["author"].astype("string").str.casefold().eq("automoderator").fillna(False)
-    usable = posts["has_text"] & ~posts["is_automoderator"].fillna(False)
-    posts["lda_text"] = full_text.loc[usable].map(clean_model_text)
-    return posts
+    # 删除独立的删除标记和零宽空格
+    text = re.sub(
+        r"\[(?:deleted by user|deleted|removed)\]",
+        " ",
+        text,
+        flags=re.IGNORECASE
+    )
+    text = text.replace("\u200b", " ").replace("\ufeff", " ")
+
+    return re.sub(r"\s+", " ", text).strip()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
-    posts = prepare(pd.read_parquet(args.input))
-    save_parquet(posts, args.output)
-    print(f"{len(posts):,} posts; {posts.has_text.sum():,} with usable full text before modeling filters.")
+posts = pd.read_parquet(INPUT)
+text_check = posts["full_text"].astype("string").str.strip().str.casefold()
+deletion_markers = ["[deleted by user]", "[deleted]", "[removed]"]
+posts["has_text"] = text_check.fillna("").ne("") & ~text_check.isin(deletion_markers)
+usable = posts["has_text"] & ~posts["is_automoderator"].fillna(False)
+posts["lda_text"] = posts.loc[usable, "full_text"].map(clean_lda_text)
 
-
-if __name__ == "__main__":
-    main()
+OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+posts.to_parquet(OUTPUT, index=False)
+print(f"Saved {len(posts):,} posts to {OUTPUT}")

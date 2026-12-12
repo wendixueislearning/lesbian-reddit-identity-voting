@@ -29,7 +29,7 @@ python scripts/06_fit_regressions.py
 python scripts/07_topic_comparison.py
 ```
 
-Add `--common-sample` to the regression command to require both topic labels. Use a separate `--output` directory to keep those estimates alongside the separate-sample models.
+Set `COMMON_SAMPLE = True` at the top of `06_fit_regressions.py` to require both topic labels. Change `OUTPUT` in that script to save the common-sample run separately.
 
 ### What the available data reproduce
 
@@ -45,25 +45,25 @@ The LDA and BERTopic reruns reproduce the published sample sizes and rounded fit
 
 | Script | Role | Output |
 |---|---|---|
-| `01_clean_posts.py INPUT OUTPUT` | Apply the verified full-text, deletion-marker, and modeling-text checks to a prepared posts Parquet | Prepared posts Parquet |
-| `02_classify_flair.py POSTS OUTPUT` | Normalize flair with NFC and join the reviewed six-marker lookup | Posts with flair indicators |
-| `03_fit_lda.py POSTS OUTPUT_DIR` | Fit 10-, 15-, and 20-topic candidates with the original token and vocabulary rules | Assignments, top words, model files |
-| `04_fit_bertopic.py POSTS ORDER COORDINATES OUTPUT_DIR` | Fit HDBSCAN on the archived ten-dimensional UMAP coordinates and assign points to nearest original centroids | Cluster assignments and optional keyword/review outputs |
-| `05_build_analysis_data.py POSTS OUTPUT` | Join saved topic labels by Reddit post ID and select the analysis columns | Analysis Parquet |
+| `01_clean_posts.py` | Apply the verified full-text, deletion-marker, and modeling-text checks to a prepared posts Parquet | Prepared posts Parquet |
+| `02_classify_flair.py` | Normalize flair with NFC and join the reviewed six-marker lookup | Posts with flair indicators |
+| `03_fit_lda.py` | Fit 10-, 15-, and 20-topic candidates with the original token and vocabulary rules | Assignments, top words, model files |
+| `04_fit_bertopic.py` | Fit HDBSCAN on the archived ten-dimensional UMAP coordinates and assign points to nearest original centroids | Cluster assignments and optional keyword/review outputs |
+| `05_build_analysis_data.py` | Join saved topic labels by Reddit post ID and select the analysis columns | Analysis Parquet |
 | `06_fit_regressions.py` | Fit individual-marker and combination models with each topic classification | Coefficients, sample statistics, and focal contrasts |
 | `07_topic_comparison.py` | Compare topic assignments on matched IDs | Excel cross-tabs and an aligned PNG heatmap |
-| `08_flair_figures.py CLASSIFIED_POSTS` | Count flair markers by month and exact marker combinations | Two PNG figures and their CSV data |
+| `08_flair_figures.py` | Count flair markers by month and exact marker combinations | Two PNG figures and their CSV data |
 
-Run `python scripts/SCRIPT.py --help` for paths and options. For training or c-TF-IDF descriptions, install `requirements-topics.txt`. Use the saved labels for the manuscript results. Newly trained model IDs require manual alignment and labeling before reuse of the archived broad-topic mapping.
+Run each script with `python scripts/SCRIPT.py`. Input and output paths are at the top of each script. For training or c-TF-IDF descriptions, install `requirements-topics.txt`. Set `TEXT_ORDER` and `UMAP_COORDINATES` in script 04 to point to the saved BERTopic cache. Use the saved labels for the manuscript results. Newly trained model IDs require manual alignment and labeling before reuse of the archived broad-topic mapping.
 
 For an analytical rebuild with the included private inputs, first restore the split text archive:
 
 ```bash
 python scripts/restore_post_archive.py
-python scripts/01_clean_posts.py data/private/posts_2020_clean.parquet outputs/prepared_posts.parquet
-python scripts/02_classify_flair.py outputs/prepared_posts.parquet outputs/classified_posts.parquet
-python scripts/05_build_analysis_data.py outputs/classified_posts.parquet outputs/analysis_posts.parquet
-python scripts/08_flair_figures.py outputs/classified_posts.parquet
+python scripts/01_clean_posts.py
+python scripts/02_classify_flair.py
+python scripts/05_build_analysis_data.py
+python scripts/08_flair_figures.py
 ```
 
 The paper’s two workflow diagrams are included as original PNGs. The data archive contains Reddit text, IDs, and author information. It is intended for the private project repository. The cleaned text Parquet is stored in thirteen parts. The restoration script checks its SHA-256 before writing it.

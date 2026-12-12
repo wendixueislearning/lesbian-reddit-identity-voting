@@ -38,9 +38,3 @@ def post_year(frame):
     if "created_datetime" in frame:
         return pd.to_datetime(frame["created_datetime"], errors="coerce", utc=True).dt.year
     return pd.to_datetime(pd.to_numeric(frame["created_utc"], errors="coerce"), unit="s", utc=True).dt.year
-
-
-def save_parquet(frame, output):
-    output = Path(output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    frame.to_parquet(output, index=False)
