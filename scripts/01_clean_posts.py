@@ -6,22 +6,22 @@ import pandas as pd
 INPUT = PRIVATE / "posts_2020_clean.parquet"
 OUTPUT = ROOT / "outputs/prepared_posts.parquet"
 
-# 为 LDA 清理链接、HTML 实体和格式残留，保留原始 full_text
+# Clean links, HTML entities, and formatting for LDA while keeping the original full_text.
 import re
 import html
 
 def clean_lda_text(text):
     text = html.unescape(str(text))
 
-    # 删除 Markdown 图片，普通链接保留可见文字
+    # Remove Markdown images and keep the visible text of regular links.
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
 
-    # 删除裸露链接和 HTML 标签
+    # Remove bare URLs and HTML tags.
     text = re.sub(r"(?:https?://|www\.)\S+", " ", text)
     text = re.sub(r"</?[A-Za-z][^>]*>", " ", text)
 
-    # 删除独立的删除标记和零宽空格
+    # Remove deletion placeholders and zero-width spaces.
     text = re.sub(
         r"\[(?:deleted by user|deleted|removed)\]",
         " ",
